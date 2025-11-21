@@ -29,9 +29,9 @@ public class PolynomialConstant {
     }
 
     public static void main(String[] args) throws Exception {
-        // Read file contents into a string
+       
         String content = new String(Files.readAllBytes(Paths.get("testcases.json")));
-        // Parse as JSON array
+        
         JSONArray testcases = new JSONArray(content);
 
         for (int t = 0; t < testcases.length(); t++) {
@@ -41,7 +41,7 @@ public class PolynomialConstant {
             int k = keysObj.getInt("k");
 
             List<Pair> pts = new ArrayList<>();
-            // Filter out "keys" entry
+            
             for (String key : obj.keySet()) {
                 if (key.equals("keys")) continue;
                 JSONObject root = obj.getJSONObject(key);
@@ -52,7 +52,7 @@ public class PolynomialConstant {
                 pts.add(new Pair(x, decoded));
             }
 
-            // Use first k points sorted by x
+            
             pts.sort(Comparator.comparingInt(a -> a.x));
             List<Pair> usedPts = pts.subList(0, k);
             BigInteger c = lagrangeConstant(usedPts);
@@ -60,3 +60,4 @@ public class PolynomialConstant {
         }
     }
 }
+
